@@ -1,6 +1,7 @@
 # Kurd Solar Energy — کورد سۆلار ئینێرجی
 
-Static website (no build step). Upload the whole folder to any static host.
+Static website (no build step). Live at **https://kurdsolarenergy.github.io/** (GitHub Pages, from the
+`main` branch of `kurdsolarenergy/kurdsolarenergy.github.io`).
 
 ```
 index.html          page content (Kurdish by default)
@@ -25,7 +26,7 @@ inverter sizes 3–30 kW). Ask the client to check them and adjust the numbers t
 |---|---|
 | Facebook page link (hidden until set) | `js/main.js` → `FACEBOOK_URL` |
 | Exact shop location (map currently shows the Kareza Wshk neighbourhood) | `index.html` → the map `iframe src`, the "Open in Google Maps" link, and `geo` in the JSON-LD block |
-| Share-image URL for Facebook/WhatsApp previews | `index.html` → `og:image` (make it a full `https://…` address) |
+| Share-image and page URL (only if the site moves to its own domain) | `index.html` → `og:image` and `og:url` |
 | Phone / WhatsApp number | `index.html` (`tel:` links, `wa.me` links, JSON-LD) and `js/main.js` → `PHONE_INTL`, `phone_display`, `wa_display` |
 
 All text in the three languages lives in `js/main.js` (`I18N`). The Kurdish text is also in `index.html`
@@ -35,7 +36,10 @@ so search engines and visitors without JavaScript see it; keep the two in step w
 
 - `?lang=ar` or `?lang=en` opens the site in Arabic or English (the visitor's choice is remembered).
 
-## Hosting tonight
+## Updating the live site
 
-- **Netlify Drop**: sign in at app.netlify.com, open app.netlify.com/drop, drag this folder in. You get a `*.netlify.app` address; a custom domain can be added in Site settings.
-- **Cloudflare Pages**: Workers & Pages → Create → Pages → Upload assets → drag this folder.
+Commit and push to `main`; GitHub Pages republishes in about a minute.
+When you change `css/style.css` or `js/main.js`, raise the `?v=` number on their links in `index.html`
+so visitors' browsers fetch the new files instead of cached old ones.
+
+A custom domain can be added later under the repository's Settings → Pages → Custom domain.
